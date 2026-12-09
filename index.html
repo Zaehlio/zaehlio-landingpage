@@ -27,10 +27,10 @@ body{
     text-align:center;
 }
 
-.logo{
-    font-size:36px;
-    font-weight:bold;
-    margin-bottom:20px;
+.logo-image{
+    width:220px;
+    max-width:70%;
+    margin-bottom:30px;
 }
 
 .hero h1{
@@ -127,14 +127,28 @@ footer{
     color:#718096;
 }
 
+footer a{
+    color:#2b6cb0;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+
 @media(max-width:768px){
 
 .hero h1{
-    font-size:40px;
+    font-size:38px;
 }
 
 .hero p{
     font-size:18px;
+}
+
+.logo-image{
+    width:180px;
 }
 
 }
@@ -146,9 +160,7 @@ footer{
 
 <section class="hero">
 
-<div class="logo">
-⚡ Zaehlio
-</div>
+<img src="Logo1.png" alt="Zaehlio Logo" class="logo-image">
 
 <h1>Energiekosten im Blick.<br>Einfach per Foto.</h1>
 
@@ -261,7 +273,14 @@ Kostenlos anmelden
 
 <footer>
 
-© 2026 Zaehlio
+<p>© 2026 Zaehlio</p>
+
+<br>
+
+<p>
+<a href="impressum.html">Impressum</a> |
+<a href="datenschutz.html">Datenschutz</a>
+</p>
 
 </footer>
 
