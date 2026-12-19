@@ -1,131 +1,474 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datenschutzerklärung – Zaehlio</title>
+    <meta name="description" content="Datenschutzerklärung für die Website www.zaehlio.de und die App Zaehlio (app.zaehlio.de)." />
+    <link rel="canonical" href="https://www.zaehlio.de/datenschutz.html" />
+    <!--
+      Gemeinsamer Text für die Landingpage (www.zaehlio.de/datenschutz.html) und die App (app.zaehlio.de/datenschutz.html).
+      Original: public/datenschutz.html im App-Repository. Änderungen nur dort, dann DATENSCHUTZ_VERSION in
+      src/lib/konfig.ts erhöhen und mit scripts/datenschutz-landingpage.ps1 in die Landingpage kopieren.
+      Farben, Abstände und Schriften: Design-Tokens (docs/spec/design-tokens.md), hier als Kopie, weil die Datei
+      ohne das CSS der App ausgeliefert wird.
+    -->
+    <style>
+      :root {
+        --color-bg: #f4f7fb;
+        --color-surface: white;
+        --color-text: #1a202c;
+        --color-text-muted: #4a5568;
+        --color-text-subtle: #718096;
+        --color-primary: #2b6cb0;
+        --color-primary-strong: #1a365d;
+        --color-primary-soft: #ebf8ff;
+        --color-heading: var(--color-primary-strong);
+        --color-link: var(--color-primary);
+        --color-on-primary: white;
+        --gradient-primary: linear-gradient(135deg, var(--color-primary-strong), var(--color-primary));
+        --color-divider: #e2e8f0;
+        --color-warning: #d97706;
+        --color-warning-bg: #fffbeb;
+        --shadow-soft: 0 8px 25px rgba(26, 54, 93, 0.08);
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 20px;
+        --space-6: 24px;
+        --space-8: 32px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --font-family: Arial, Helvetica, sans-serif;
+        --font-size-sm: 14px;
+        --font-size-md: 15px;
+        --font-size-base: 16px;
+        --font-size-lg: 18px;
+        --font-size-2xl: 24px;
+        --font-size-3xl: 28px;
+        --line-height-text: 1.6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--font-family);
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-text);
+        color: var(--color-text);
+        background: var(--color-bg);
+      }
+      header {
+        background: var(--gradient-primary);
+        color: var(--color-on-primary);
+        padding: var(--space-6) var(--space-4);
+      }
+      header .innen, main { max-width: 760px; margin: 0 auto; }
+      header a { color: var(--color-on-primary); text-decoration: none; font-weight: 700; font-size: var(--font-size-lg); }
+      header h1 { margin: var(--space-3) 0 0; font-size: var(--font-size-3xl); line-height: 1.2; }
+      header p { margin: var(--space-2) 0 0; font-size: var(--font-size-sm); }
+      main { padding: var(--space-6) var(--space-4) var(--space-8); }
+      section {
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: var(--space-5);
+        margin: 0 0 var(--space-4);
+      }
+      h2 { color: var(--color-heading); font-size: var(--font-size-2xl); margin: 0 0 var(--space-3); line-height: 1.25; }
+      h3 { color: var(--color-heading); font-size: var(--font-size-lg); margin: var(--space-5) 0 var(--space-2); }
+      p, ul { margin: 0 0 var(--space-3); }
+      ul { padding-left: var(--space-5); }
+      li { margin: 0 0 var(--space-2); }
+      a { color: var(--color-link); }
+      .entwurf {
+        background: var(--color-warning-bg);
+        border: 2px solid var(--color-warning);
+        border-radius: var(--radius-md);
+        padding: var(--space-4);
+        margin: 0 0 var(--space-4);
+      }
+      .offen { background: var(--color-warning-bg); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
+      .inhalt ol { margin: 0; padding-left: var(--space-6); }
+      .inhalt li { margin: 0 0 var(--space-1); }
+      .breit { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: var(--font-size-md); }
+      th, td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--color-divider); }
+      th { color: var(--color-heading); }
+      @media (max-width: 600px) {
+        /* Anbietertabelle auf dem Handy als Karten untereinander */
+        .anbieter table, .anbieter tbody, .anbieter tr, .anbieter td { display: block; width: 100%; }
+        .anbieter tr:first-child { display: none; }
+        .anbieter tr { border-bottom: 1px solid var(--color-divider); padding: var(--space-2) 0; }
+        .anbieter td { border: 0; padding: var(--space-1) 0; }
+        .anbieter td:first-child { font-weight: 700; color: var(--color-heading); }
+        .anbieter td:nth-child(2)::before { content: "Wofür: "; font-weight: 700; }
+        .anbieter td:nth-child(3)::before { content: "Welche Daten: "; font-weight: 700; }
+        .anbieter td:nth-child(4)::before { content: "Ort: "; font-weight: 700; }
+      }
+      footer { text-align: center; color: var(--color-text-subtle); font-size: var(--font-size-sm); padding: 0 var(--space-4) var(--space-8); }
+      footer a { margin: 0 var(--space-2); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="innen">
+        <a href="https://www.zaehlio.de/">Zaehlio</a>
+        <h1>Datenschutzerklärung</h1>
+        <p>für die Website www.zaehlio.de und die App unter app.zaehlio.de · Version „entwurf-2026-12-19b“, Stand 19.12.2026</p>
+      </div>
+    </header>
 
-<title>Datenschutzerklärung | Zaehlio</title>
+    <main>
+      <p class="entwurf">
+        <strong>Entwurf, keine geprüfte Fassung.</strong> Dieser Text beschreibt den technischen Stand von Zaehlio
+        am 19.12.2026. Er ist keine Rechtsberatung und wird vor der öffentlichen Beta rechtlich geprüft.
+        <span class="offen">Gelb markierte Stellen</span> sind noch offen.
+      </p>
 
-<style>
-body{
-    font-family:Arial,sans-serif;
-    max-width:900px;
-    margin:auto;
-    padding:40px 20px;
-    line-height:1.8;
-    color:#1a202c;
-}
-h1,h2{
-    color:#1a365d;
-}
-a{
-    color:#2b6cb0;
-    text-decoration:none;
-}
-a:hover{
-    text-decoration:underline;
-}
-</style>
+      <nav class="inhalt" aria-label="Inhalt">
+        <section>
+          <h2>Inhalt</h2>
+          <ol>
+            <li><a href="#verantwortlich">Wer ist verantwortlich?</a></li>
+            <li><a href="#ueberblick">Das Wichtigste in Kürze</a></li>
+            <li><a href="#website">Besuch der Website www.zaehlio.de</a></li>
+            <li><a href="#app">Nutzung der App</a></li>
+            <li><a href="#grundlagen">Zwecke und Rechtsgrundlagen</a></li>
+            <li><a href="#empfaenger">Wer Daten in unserem Auftrag verarbeitet</a></li>
+            <li><a href="#geraet">Was auf deinem Gerät gespeichert wird</a></li>
+            <li><a href="#dauer">Wie lange Daten gespeichert werden</a></li>
+            <li><a href="#loeschen">Konto löschen</a></li>
+            <li><a href="#rechte">Deine Rechte</a></li>
+            <li><a href="#sicherheit">Sicherheit</a></li>
+            <li><a href="#aenderungen">Änderungen dieser Erklärung</a></li>
+          </ol>
+        </section>
+      </nav>
 
-</head>
-<body>
+      <section id="verantwortlich">
+        <h2>1. Wer ist verantwortlich?</h2>
+        <p>
+          Mark Collet<br />
+          Collet Energy Intelligence<br />
+          Rosenweg 5<br />
+          76351 Linkenheim-Hochstetten<br />
+          Deutschland
+        </p>
+        <p>E-Mail: <a href="mailto:info@zaehlio.de">info@zaehlio.de</a></p>
+        <p>Für Fragen zum Datenschutz schreib bitte an diese Adresse.</p>
+      </section>
 
-<h1>Datenschutzerklärung</h1>
+      <section id="ueberblick">
+        <h2>2. Das Wichtigste in Kürze</h2>
+        <ul>
+          <li>Die <strong>Website</strong> www.zaehlio.de setzt keine Cookies, hat kein Formular und bindet keine
+            Inhalte anderer Anbieter ein. Verarbeitet werden nur die technischen Daten beim Aufruf (Abschnitt 3).</li>
+          <li>Die <strong>App</strong> unter app.zaehlio.de braucht ein Konto mit E-Mail-Adresse und Passwort.
+            Name, Anschrift oder Telefonnummer sind nicht erforderlich (Abschnitt 4).</li>
+          <li><strong>Zählerfotos werden nicht gespeichert</strong>, weder in der Datenbank noch in einem
+            Dateispeicher.</li>
+          <li>Keine Werbung, kein Tracking, keine Analysewerkzeuge von Drittanbietern. Wir verkaufen deine Daten
+            nicht und geben sie nicht an Dritte weiter.</li>
+          <li>Du kannst dein Konto in der App jederzeit selbst löschen (Abschnitt 9).</li>
+        </ul>
+      </section>
 
-<h2>1. Verantwortlicher</h2>
+      <section id="website">
+        <h2>3. Besuch der Website www.zaehlio.de</h2>
+        <h3>Bereitstellung der Website</h3>
+        <p>
+          Die Website wird über GitHub Pages ausgeliefert. Beim Aufruf verarbeitet GitHub technisch erforderliche
+          Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browserangaben. Das ist nötig, damit die Seite
+          angezeigt werden kann und der Dienst sicher läuft. Wir selbst werten diese Daten nicht aus.
+        </p>
+        <h3>Kontakt per E-Mail</h3>
+        <p>
+          Wenn du uns an info@zaehlio.de schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner
+          Nachricht, um sie zu beantworten. Das Postfach liegt bei IONOS (Abschnitt 6).
+        </p>
+        <h3>Frühere Warteliste</h3>
+        <p>
+          Bis Dezember 2026 konnte man sich auf der Website über den Dienst Formspree (Formspree Inc., USA) für eine
+          Warteliste eintragen. Diese Anmeldung gibt es nicht mehr; die App ist direkt nutzbar.
+          <span class="offen">[Vorhandene Einträge bei Formspree bis TT.MM.JJJJ löschen und hier bestätigen]</span>
+        </p>
+      </section>
 
-<p>
-Mark Collet<br>
-Collet Energy Intelligence<br>
-Rosenweg 5<br>
-76351 Linkenheim-Hochstetten<br>
-Deutschland
-</p>
+      <section id="app">
+        <h2>4. Nutzung der App</h2>
 
-<p>
-E-Mail:
-<a href="mailto:info@zaehlio.de">info@zaehlio.de</a>
-</p>
+        <h3>4.1 Konto</h3>
+        <p>
+          E-Mail-Adresse und Passwort. Das Passwort wird nur als Prüfwert (Hash) gespeichert, niemand kann es lesen.
+          Dazu kommt der Nachweis, wann du welcher Fassung dieser Datenschutzerklärung zugestimmt hast.
+        </p>
 
-<h2>2. Zugriff auf die Website</h2>
+        <h3>4.2 Deine Eingaben und was daraus berechnet wird</h3>
+        <ul>
+          <li><strong>Eingaben:</strong> Zähler (auch Einspeisezähler einer PV-Anlage), Zählerstände samt
+            Korrekturen, Zählerwechsel, Tarife, Preise und Einspeisevergütung, Abrechnungszeiträume, Abschläge,
+            Angaben aus Jahresabrechnungen (Zeitraum, Stände, Verbrauch, Betrag), eigene Warnschwellen und Budgets je
+            Zähler, Angaben zum Haushalt (Heizungsart, PV-Anlage, Gartenbewässerung), Einstellungen und
+            Erinnerungseinstellungen.</li>
+          <li><strong>Berechnet:</strong> Kosten, Einspeiseerlöse, Warnungen zu auffälligem Verbrauch und
+            Jahresprognosen.</li>
+        </ul>
 
-<p>
-Beim Besuch dieser Website werden durch den Hosting-Anbieter
-technisch erforderliche Informationen verarbeitet.
-Hierzu können insbesondere IP-Adresse,
-Datum und Uhrzeit des Zugriffs,
-Browserinformationen sowie aufgerufene Seiten gehören.
-</p>
+        <h3>4.3 Foto-Erfassung mit KI-Erkennung</h3>
+        <p>Die Foto-Erfassung ist freiwillig; du kannst jeden Zählerstand auch von Hand eintippen. Nutzt du sie,
+          passiert Folgendes:</p>
+        <ul>
+          <li>Die Kamera öffnet sich nur in der App und nur, wenn du sie freigibst. Übertragen wird ausschließlich
+            der Ausschnitt im Rahmen (das Zahlenfenster des Zählers), nicht das ganze Kamerabild.</li>
+          <li>Der Ausschnitt geht über unsere Server-Funktion an die KI von Anthropic. Mitgeschickt werden nur
+            Angaben, die beim Lesen helfen: Einheit des Zählers, übliche Nachkommastellen und dein letzter Stand mit
+            Datum. Name, E-Mail-Adresse und Kontokennung gehen nicht an Anthropic.</li>
+          <li>Die KI liefert einen Vorschlag für den Zählerstand. Er steht im Eingabefeld und wird erst gespeichert,
+            wenn du ihn prüfst und bestätigst.</li>
+          <li>Gespeichert werden der erkannte Wert und die Sicherheit der KI beim jeweiligen Zählerstand sowie die
+            Anzahl deiner Fotos je Monat (für das monatliche Kontingent).</li>
+          <li>Weder wir noch Anthropic speichern das Foto dauerhaft. Anthropic verwendet die Daten nicht zum
+            Training seiner Modelle und bewahrt sie nur befristet auf
+            <span class="offen">[Frist laut Anthropic eintragen, derzeit nach unserem Stand bis zu 30 Tage
+            – prüfen]</span>.</li>
+        </ul>
 
-<h2>3. Anmeldung zur Warteliste</h2>
+        <h3>4.4 KI-Fragen zu deinen Daten</h3>
+        <p>
+          An einigen Stellen kannst du Zaehlio eine feste Frage zu deinen Daten stellen, zum Beispiel „Warum hat
+          sich mein Verbrauch verändert?“. Das ist freiwillig. Vor der ersten Frage bittest du ausdrücklich darum,
+          dass die dafür nötigen Daten an Anthropic gehen; ohne diese Einwilligung wird nichts gesendet.
+        </p>
+        <ul>
+          <li>Die App stellt für jede Frage eine kurze Zusammenfassung aus Werten zusammen, die sie ohnehin
+            berechnet: zum Beispiel Verbrauch je Tag in den letzten Ablesezeiträumen, Vorjahreswerte, Kosten,
+            Preise, Prognose, Warnstufe oder das Ergebnis des Abschlag-Checks, dazu Haushaltsgröße und Heizungsart,
+            wenn du sie angegeben hast.</li>
+          <li>Statt der Namen, die du deinen Zählern und Tarifen gibst, stehen nur feste Bezeichnungen wie
+            „Strom, Wärmepumpe“. Name, E-Mail-Adresse, Anschrift, Anbieter, Zählernummern und Kontokennung gehen
+            nicht an Anthropic.</li>
+          <li>Die Zusammenfassung geht über unsere Server-Funktion an die KI von Anthropic. Die Antwort kommt
+            zurück in die App und wird gekennzeichnet; sie kann Fehler enthalten.</li>
+          <li>Gespeichert werden nur, ob und wann du eingewilligt oder widerrufen hast, und die Anzahl deiner Fragen
+            je Monat (für das monatliche Kontingent). Weder wir noch Anthropic speichern Frage, Daten oder Antwort
+            dauerhaft. Anthropic verwendet die Daten nicht zum Training seiner Modelle und bewahrt sie nur befristet
+            auf <span class="offen">[Frist laut Anthropic eintragen – prüfen]</span>.</li>
+          <li>Deine Einwilligung kannst du jederzeit unter Einstellungen → Mein Konto widerrufen. Danach werden
+            keine Fragen mehr gesendet und die auf deinem Gerät gemerkten Antworten gelöscht.</li>
+        </ul>
 
-<p>
-Wenn Sie sich über das Formular auf dieser Website zur
-Warteliste anmelden, wird die von Ihnen eingegebene
-E-Mail-Adresse verarbeitet, um Sie über die Entwicklung
-und den Start von Zaehlio zu informieren.
-</p>
+        <h3>4.5 E-Mails</h3>
+        <ul>
+          <li>E-Mails zu Registrierung, Passwort und Änderung der E-Mail-Adresse.</li>
+          <li>Erinnerungen an das Ablesen und der Überblick per E-Mail, wenn du sie einstellst; beides kannst du
+            jederzeit abschalten.</li>
+          <li>Eine einmalige E-Mail an Beta-Teilnehmer kurz vor dem Ende der Beta, die über die Änderung des Tarifs
+            informiert. Einen Hinweis auf den Gründerpreis enthält sie nur, wenn du Neuigkeiten per E-Mail
+            zugestimmt hast.</li>
+          <li>Dazu ein Protokoll der versandten Erinnerungs-, Überblicks- und Beta-Ende-E-Mails (Datum, Art, Status,
+            Kennung des Versanddienstes).</li>
+        </ul>
 
-<p>
-Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung
-gemäß Art. 6 Abs. 1 lit. a DSGVO.
-</p>
+        <h3>4.6 Feedback &amp; Hilfe</h3>
+        <p>
+          Was du über „Feedback &amp; Hilfe“ schreibst, mit Art und Thema, deinem Wunsch nach einer Antwort und
+          technischen Angaben, die im Formular angezeigt werden (App-Stand, Seite, grober Gerätetyp wie „iPhone“, ob
+          die App installiert ist).
+        </p>
 
-<p>
-Ihre Einwilligung können Sie jederzeit mit Wirkung für die
-Zukunft widerrufen.
-</p>
+        <h3>4.7 Nutzung von Funktionen</h3>
+        <p>
+          Je Funktion und Kalendermonat, wie oft du sie genutzt hast, zum Beispiel App gestartet, Verlauf, Tarife oder
+          eine Premium-Funktion geöffnet (nur eine Zahl, höchstens einmal je App-Start, keine Inhalte), damit wir
+          sehen, welche Funktionen hilfreich sind. Ausgewertet werden nur Summen über alle Nutzer. Es werden keine
+          Cookies gesetzt und keine Daten an Dritte gegeben; du kannst widersprechen (Abschnitt 10).
+        </p>
 
-<h2>4. Nutzung von Formspree</h2>
+        <h3>4.8 Technische Daten</h3>
+        <p>
+          Beim Aufruf der App und bei jeder Anfrage an die Datenbank verarbeiten die Anbieter (Abschnitt 6) deine
+          IP-Adresse, Zeitpunkt und Browserangaben in Server-Protokollen.
+        </p>
+      </section>
 
-<p>
-Für die Bereitstellung des Kontakt- und Wartelistenformulars
-verwenden wir den Dienst Formspree.
-</p>
+      <section id="grundlagen">
+        <h2>5. Zwecke und Rechtsgrundlagen</h2>
+        <ul>
+          <li>Auslieferung der Website und Server-Protokolle für einen sicheren Betrieb, Fehlersuche und
+            Missbrauchsabwehr: berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO.</li>
+          <li>Beantwortung von E-Mails an uns: berechtigtes Interesse oder, wenn es um dein Konto geht,
+            Vertragserfüllung, Art. 6 Abs. 1 lit. f bzw. b DSGVO.</li>
+          <li>Bereitstellung der App mit Konto, Auswertungen, Erinnerungen und dem Überblick per E-Mail, die du selbst
+            einstellst und jederzeit abschalten kannst: Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO.</li>
+          <li>Foto-Erfassung mit KI-Erkennung, wenn du sie nutzt: Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO.</li>
+          <li>KI-Fragen zu deinen Daten: deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO; Nachweis der Einwilligung und
+            Zählung für das Kontingent: Art. 6 Abs. 1 lit. b, c und f DSGVO.</li>
+          <li>Einmalige E-Mail zum Ende der Beta: Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO; der Hinweis auf den
+            Gründerpreis darin: Einwilligung, Art. 6 Abs. 1 lit. a DSGVO.</li>
+          <li>Beantwortung deiner Nachrichten aus „Feedback &amp; Hilfe“ und Verbesserung der App anhand deiner
+            Rückmeldungen: Vertragserfüllung und berechtigtes Interesse, Art. 6 Abs. 1 lit. b und f DSGVO.</li>
+          <li>Nachweis deiner Zustimmung zur Datenschutzerklärung: Art. 6 Abs. 1 lit. c und f DSGVO.</li>
+          <li>Zählung der Nutzung von Funktionen, um das Angebot zu verbessern und Preise festzulegen: berechtigtes
+            Interesse, Art. 6 Abs. 1 lit. f DSGVO.</li>
+        </ul>
+      </section>
 
-<p>
-Anbieter ist:
-Formspree Inc.,
-United States.
-</p>
+      <section id="empfaenger">
+        <h2>6. Wer Daten in unserem Auftrag verarbeitet</h2>
+        <div class="breit anbieter">
+          <table>
+            <tr><th>Anbieter</th><th>Wofür</th><th>Welche Daten</th><th>Ort</th></tr>
+            <tr>
+              <td>GitHub Inc. (USA)</td>
+              <td>Auslieferung der Website www.zaehlio.de (GitHub Pages)</td>
+              <td>IP-Adresse, aufgerufene Seite, Zeitpunkt, Browserangaben</td>
+              <td>USA; abgesichert über <span class="offen">[EU-Standardvertragsklauseln / Data Privacy Framework
+                – prüfen]</span></td>
+            </tr>
+            <tr>
+              <td>Cloudflare Inc. (USA)</td>
+              <td>Auslieferung der App-Dateien unter app.zaehlio.de</td>
+              <td>IP-Adresse, aufgerufene Datei, Zeitpunkt, Browserangaben; keine Kontodaten</td>
+              <td>weltweites Netz, auch außerhalb der EU; abgesichert über
+                <span class="offen">[EU-Standardvertragsklauseln / Data Privacy Framework – prüfen]</span></td>
+            </tr>
+            <tr>
+              <td>Supabase Inc. (USA)</td>
+              <td>Datenbank, Anmeldung, Server-Funktionen (Erinnerungsversand, Kontolöschung, Weitergabe des
+                Foto-Ausschnitts und der KI-Fragen an Anthropic, Weiterleitung deiner Nachrichten)</td>
+              <td>alle Daten aus Abschnitt 4</td>
+              <td>Server in der EU <span class="offen">[Region eintragen]</span>; Zugriff des Anbieters aus
+                Drittländern möglich, abgesichert über <span class="offen">[EU-Standardvertragsklauseln /
+                Data Privacy Framework – prüfen]</span></td>
+            </tr>
+            <tr>
+              <td>Brevo (Sendinblue SAS, Frankreich)</td>
+              <td>Versand der E-Mails aus Abschnitt 4.5; Weiterleitung deiner Nachrichten aus „Feedback &amp; Hilfe“
+                an unser Postfach</td>
+              <td>E-Mail-Adresse, Inhalt der E-Mail (bei Erinnerungen die Namen der fälligen Zähler; beim Überblick
+                Zählernamen, Warnungen, Prognosen, Budgets und Ablesedaten; zum Ende der Beta das Enddatum und ggf. der
+                Gründerpreis; bei Nachrichten dein Text, Art und Thema, die technischen Angaben, deine Kontokennung und
+                – nur wenn du eine Antwort wünschst – deine E-Mail-Adresse), Versandprotokoll</td>
+              <td>EU</td>
+            </tr>
+            <tr>
+              <td>Anthropic <span class="offen">[Vertragspartner prüfen: Anthropic Ireland, Limited oder
+                Anthropic PBC (USA)]</span></td>
+              <td>KI-Erkennung des Zählerstands (Abschnitt 4.3); Antworten auf KI-Fragen (Abschnitt 4.4)</td>
+              <td>Bildausschnitt des Zahlenfensters, Einheit, übliche Nachkommastellen, letzter Stand mit Datum; bei
+                KI-Fragen die Zusammenfassung aus Abschnitt 4.4; keine Kontodaten</td>
+              <td>USA; abgesichert über <span class="offen">[EU-Standardvertragsklauseln / Data Privacy Framework
+                – prüfen]</span></td>
+            </tr>
+            <tr>
+              <td>IONOS SE (Deutschland)</td>
+              <td>Postfach info@zaehlio.de</td>
+              <td>E-Mails an uns, auch weitergeleitete Nachrichten aus „Feedback &amp; Hilfe“</td>
+              <td><span class="offen">[Ort laut IONOS eintragen – prüfen]</span></td>
+            </tr>
+          </table>
+        </div>
+        <p>
+          Mit diesen Anbietern <span class="offen">[besteht ein Vertrag zur Auftragsverarbeitung – bestätigen]</span>.
+          Wir geben deine Daten nicht an Dritte weiter und verkaufen sie nicht.
+        </p>
+      </section>
 
-<p>
-Bei Nutzung des Formulars werden die von Ihnen eingegebenen Daten
-an Formspree übermittelt und dort verarbeitet.
-</p>
+      <section id="geraet">
+        <h2>7. Was auf deinem Gerät gespeichert wird</h2>
+        <p>Die Website speichert nichts auf deinem Gerät. In der App:</p>
+        <ul>
+          <li>Deine Anmeldung (Zugangs-Token) im lokalen Speicher des Browsers, damit du angemeldet bleibst. Beim
+            Abmelden wird sie entfernt.</li>
+          <li>Die Programmdateien der App im Zwischenspeicher des Browsers, damit sie schneller startet. Deine
+            Zählerdaten werden dort nicht zwischengespeichert. Wenn du die App wieder öffnest, fragt sie bei
+            app.zaehlio.de nach, ob es eine neue Version gibt; dabei werden keine Kontodaten übertragen.</li>
+          <li>Ob du den Installationshinweis ausgeblendet hast und wann du den Hinweis zum Ende der Beta ausgeblendet
+            hast.</li>
+          <li>Die Antworten auf deine letzten KI-Fragen (höchstens 20), damit dieselbe Frage mit denselben Daten nicht
+            erneut gesendet wird. Sie bleiben auf diesem Gerät und werden beim Widerruf gelöscht.</li>
+        </ul>
+        <p>Es werden keine Cookies zu Werbe- oder Analysezwecken gesetzt.</p>
+      </section>
 
-<p>
-Weitere Informationen finden Sie unter:
-</p>
+      <section id="dauer">
+        <h2>8. Wie lange Daten gespeichert werden</h2>
+        <div class="breit">
+          <table>
+            <tr><th>Daten</th><th>Speicherdauer</th></tr>
+            <tr><td>Konto, Zähler, Stände (samt KI-Vorschlag bei Foto-Erfassung), Korrekturen, Tarife, Abschläge,
+              Jahresabrechnungen, Warnschwellen und Budgets, Warnungen, Prognosen, Angaben zum Haushalt,
+              Einstellungen, Foto- und Fragen-Zähler und Nutzung von Funktionen je Monat, Einwilligung in die
+              KI-Fragen (auch nach einem Widerruf, als Nachweis), Nachrichten an uns, Zustimmungsnachweis</td>
+              <td>bis du dein Konto löschst</td></tr>
+            <tr><td>Zählerfoto (Ausschnitt)</td><td>wird nicht gespeichert; nur für die Dauer der Erkennung im
+              Arbeitsspeicher</td></tr>
+            <tr><td>KI-Fragen und Antworten</td><td>werden auf unseren Servern nicht gespeichert; Antworten nur auf
+              deinem Gerät (Abschnitt 7)</td></tr>
+            <tr><td>Daten bei Anthropic</td><td><span class="offen">[Frist laut Anthropic eintragen]</span></td></tr>
+            <tr><td>E-Mails an uns und weitergeleitete Nachrichten in unserem Postfach</td><td><span class="offen">[Frist
+              festlegen, z. B. bis zur Erledigung, höchstens 12 Monate]</span></td></tr>
+            <tr><td>Protokoll der Erinnerungs-, Überblicks- und Beta-Ende-E-Mails</td><td>90 Tage, danach automatisch
+              gelöscht</td></tr>
+            <tr><td>Datensicherungen der Datenbank</td><td>höchstens 30 Tage</td></tr>
+            <tr><td>Server-Protokolle bei Supabase</td><td>je nach Tarif 1 bis 7 Tage</td></tr>
+            <tr><td>Versandprotokolle bei Brevo</td><td><span class="offen">[Frist laut Brevo eintragen]</span></td></tr>
+            <tr><td>Server-Protokolle bei Cloudflare</td><td><span class="offen">[Frist laut Cloudflare eintragen]</span></td></tr>
+            <tr><td>Server-Protokolle bei GitHub (Website)</td><td><span class="offen">[Frist laut GitHub eintragen]</span></td></tr>
+          </table>
+        </div>
+      </section>
 
-<p>
-<a href="https://formspree.io/legal/privacy-policy/"
-target="_blank">
-https://formspree.io/legal/privacy-policy/
-</a>
-</p>
+      <section id="loeschen">
+        <h2>9. Konto löschen</h2>
+        <p>
+          Unter Einstellungen → Mein Konto kannst du dein Konto nach Eingabe deines Passworts selbst löschen. Dabei
+          werden sofort und endgültig alle Daten aus Abschnitt 4 in der Datenbank gelöscht, auch deine Nachrichten an
+          uns, ebenso ein Eintrag auf einer Warteliste mit derselben E-Mail-Adresse. Wir behalten nur die interne
+          Kennnummer des gelöschten Kontos (ohne E-Mail-Adresse) für 40 Tage, damit die Löschung auch nach dem
+          Einspielen einer Datensicherung wirksam bleibt. Datensicherungen selbst laufen nach spätestens 30 Tagen ab.
+        </p>
+      </section>
 
-<h2>5. Ihre Rechte</h2>
+      <section id="rechte">
+        <h2>10. Deine Rechte</h2>
+        <p>
+          Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+          Datenübertragbarkeit und Widerspruch gegen Verarbeitungen aus berechtigtem Interesse. Eine Einwilligung
+          kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Schreib dazu an
+          <a href="mailto:info@zaehlio.de">info@zaehlio.de</a>.
+        </p>
+        <p>
+          Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für den
+          Verantwortlichen zuständigen <span class="offen">[Aufsichtsbehörde des Bundeslands eintragen]</span>.
+        </p>
+      </section>
 
-<p>
-Sie haben das Recht auf Auskunft,
-Berichtigung,
-Löschung,
-Einschränkung der Verarbeitung,
-Datenübertragbarkeit sowie Widerspruch gegen die Verarbeitung
-Ihrer personenbezogenen Daten.
-</p>
+      <section id="sicherheit">
+        <h2>11. Sicherheit</h2>
+        <p>
+          Alle Verbindungen sind verschlüsselt (HTTPS). In der Datenbank sorgt eine Zugriffskontrolle je Zeile
+          (Row Level Security) dafür, dass jedes Konto nur seine eigenen Daten lesen und ändern kann.
+        </p>
+      </section>
 
-<p>
-Darüber hinaus haben Sie das Recht,
-sich bei einer Datenschutzaufsichtsbehörde zu beschweren.
-</p>
+      <section id="aenderungen">
+        <h2>12. Änderungen dieser Erklärung</h2>
+        <p>
+          Wenn sich Zaehlio ändert, passen wir diese Erklärung an. Die Version steht oben; bei der Registrierung
+          speichert die App, welcher Version du zugestimmt hast. Die geltende Fassung steht immer unter
+          <a href="https://www.zaehlio.de/datenschutz.html">www.zaehlio.de/datenschutz.html</a> und in der App unter
+          Einstellungen.
+        </p>
+      </section>
+    </main>
 
-<hr>
-
-<p>
-<a href="index.html">Zurück zur Startseite</a>
-</p>
-
-</body>
+    <footer>
+      <a href="https://www.zaehlio.de/">Startseite</a>
+      <a href="https://app.zaehlio.de/">App öffnen</a>
+      <a href="https://www.zaehlio.de/impressum.html">Impressum</a>
+    </footer>
+  </body>
 </html>
