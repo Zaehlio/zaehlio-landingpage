@@ -173,7 +173,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--color-focus);outli
  font-weight:700;margin-bottom:var(--space-3);
 }
 
-/* Tabelle Free/Premium */
+/* Tabelle Free/Plus/Pro */
 .tarife{
  background:var(--color-surface);
  border-radius:var(--radius-lg);
@@ -186,7 +186,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--color-focus);outli
 .tarife th,.tarife td{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-divider);text-align:left;vertical-align:top;}
 .tarife thead th{background:var(--color-primary-strong);color:var(--color-on-primary);vertical-align:bottom;}
 .tarife thead small{display:block;font-weight:400;font-size:var(--font-size-sm);}
-.tarife .spalte{text-align:center;width:22%;}
+.tarife .spalte{text-align:center;width:17%;}
 .tarife tbody th{font-weight:400;}
 .tarife .gruppe th{background:var(--color-primary-soft);color:var(--color-heading);font-weight:700;}
 .ja{color:var(--color-success);font-weight:700;}
@@ -237,8 +237,10 @@ footer a:hover{text-decoration:underline;}
 }
 @media(max-width:480px){
  .tarife table{font-size:var(--font-size-sm);}
- .tarife th,.tarife td{padding:var(--space-2);}
- .tarife .spalte{width:25%;}
+ .tarife th,.tarife td{padding:var(--space-2) var(--space-1);}
+ .tarife tbody th,.tarife thead th:first-child{padding-left:var(--space-3);}
+ .tarife .spalte{width:19%;font-size:var(--font-size-2xs);}
+ .tarife thead .spalte{font-size:var(--font-size-sm);}
  .tarife thead small{font-size:var(--font-size-2xs);}
  .knopf{width:100%;}
 }
@@ -267,7 +269,7 @@ und warnt dich, wenn der Verbrauch auffällig steigt.
 <a class="knopf knopf-zweit" href="#installieren">So installierst du Zaehlio</a>
 </div>
 
-<p class="klein">Konto direkt in der App anlegen, ohne Warteliste. Während der Beta sind alle Funktionen kostenlos, auch Premium.</p>
+<p class="klein">Konto direkt in der App anlegen, ohne Warteliste. Während der Beta sind alle Funktionen kostenlos, auch Plus und Pro.</p>
 
 </div>
 </header>
@@ -340,8 +342,8 @@ Zaehlio macht deinen Verbrauch zwischendurch sichtbar.
 <section class="section" id="funktionen">
 <div class="innen">
 
-<h2 class="section-title">Free und Premium</h2>
-<p class="section-lead">Die Beta ist bis 28.02.2027 kostenlos, mit allen Premium-Funktionen.</p>
+<h2 class="section-title">Free, Plus und Pro</h2>
+<p class="section-lead">In der Beta bis 28.02.2027 ist alles kostenlos, auch Plus und Pro.</p>
 
 <div class="tarife">
 <table>
@@ -349,35 +351,38 @@ Zaehlio macht deinen Verbrauch zwischendurch sichtbar.
 <tr>
 <th scope="col">Funktion</th>
 <th scope="col" class="spalte">Free<small>kostenlos</small></th>
-<th scope="col" class="spalte">Premium<small>in der Beta kostenlos</small></th>
+<th scope="col" class="spalte">Plus<small>in der Beta kostenlos</small></th>
+<th scope="col" class="spalte">Pro<small>in der Beta kostenlos</small></th>
 </tr>
 </thead>
 <tbody>
-<tr class="gruppe"><th scope="rowgroup" colspan="3">Erfassen und Auswerten</th></tr>
-<tr><th scope="row">Zähler für Strom, Wasser, Gas, Wärme und PV-Einspeisung</th><td class="spalte ja">bis 5</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Zählerstand per Foto oder von Hand</th><td class="spalte ja">20 Fotos/Monat</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Plausibilitätsprüfung beim Erfassen</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Kosten mit Grund- und Arbeitspreis</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Jahresprognose</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Warnungen bei auffälligem Verbrauch</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Vorjahresvergleich</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Erinnerungen per E-Mail</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Konto jederzeit selbst löschen</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
-<tr class="gruppe"><th scope="rowgroup" colspan="3">Premium</th></tr>
-<tr><th scope="row">Abschlag-Check: voraussichtliche Nachzahlung oder Guthaben</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Jahresabrechnung mit deinen Werten prüfen</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Mehr Vergleiche: mehrere Jahre und einzelne Monate</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Eigene Warnschwellen und Budgets</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">Überblick per E-Mail, monatlich oder wöchentlich</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">PDF-Bericht</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
-<tr><th scope="row">KI-Fragen zu deinen eigenen Daten</th><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
+<tr class="gruppe"><th scope="rowgroup" colspan="4">Erfassen</th></tr>
+<tr><th scope="row">Zähler für Strom, Wasser, Gas, Wärme und PV-Einspeisung</th><td class="spalte ja">bis 5</td><td class="spalte ja">mehr</td><td class="spalte ja">mehr</td></tr>
+<tr><th scope="row">Zählerstand per Foto (von Hand unbegrenzt)</th><td class="spalte ja">20 im Monat</td><td class="spalte ja">mehr</td><td class="spalte ja">mehr</td></tr>
+<tr><th scope="row">Plausibilitätsprüfung beim Erfassen</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Kosten mit Grund- und Arbeitspreis</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Erinnerungen per E-Mail</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Konto jederzeit selbst löschen</th><td class="spalte ja">✓</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr class="gruppe"><th scope="rowgroup" colspan="4">Überblick</th></tr>
+<tr><th scope="row">Jahresprognose</th><td class="spalte nein">–</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Warnungen bei auffälligem Verbrauch</th><td class="spalte nein">–</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Vorjahresvergleich</th><td class="spalte nein">–</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Abschlag-Check: voraussichtliche Nachzahlung oder Guthaben</th><td class="spalte nein">–</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Jahresabrechnung mit deinen Werten prüfen</th><td class="spalte nein">–</td><td class="spalte ja">✓</td><td class="spalte ja">✓</td></tr>
+<tr class="gruppe"><th scope="rowgroup" colspan="4">Analyse</th></tr>
+<tr><th scope="row">Mehr Vergleiche: mehrere Jahre und einzelne Monate</th><td class="spalte nein">–</td><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Eigene Warnschwellen und Budgets</th><td class="spalte nein">–</td><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">Überblick per E-Mail, monatlich oder wöchentlich</th><td class="spalte nein">–</td><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">PDF-Bericht</th><td class="spalte nein">–</td><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
+<tr><th scope="row">KI-Fragen zu deinen eigenen Daten</th><td class="spalte nein">–</td><td class="spalte nein">–</td><td class="spalte ja">✓</td></tr>
 </tbody>
 </table>
 </div>
 
 <div class="tarife-hinweis">
-<p>In der Beta gelten für alle Konten bis zu 5 Zähler und 20 Fotos im Monat. Von Hand eintippen ist unbegrenzt.</p>
-<p>Nach der Beta bleibt Free kostenlos und werbefrei. Premium wird kostenpflichtig; Beta-Teilnehmer erhalten dafür einen Gründerpreis. Deine Daten bleiben in jedem Fall vollständig erhalten.</p>
+<p>In der Beta gelten für alle Konten bis zu 5 Zähler und 20 Fotos im Monat. Von Hand eintippen ist immer unbegrenzt.</p>
+<p>Preise und genaue Mengen für Plus und Pro stehen noch nicht fest. Free bleibt kostenlos und werbefrei, deine Daten bleiben in jedem Tarif vollständig erhalten.</p>
+<p>Für Beta-Teilnehmer: Jahresprognose, Warnungen und Vorjahresvergleich bleiben für dich auch nach der Beta kostenlos. Für Plus oder Pro erhältst du einen Gründerpreis.</p>
 </div>
 
 </div>
